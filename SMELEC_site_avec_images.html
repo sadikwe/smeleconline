@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM ELEC — Matériel Électrique Industriel</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow:#F5C100;
+  --yellow-d:#C99B00;
+  --dark:#0D0F14;
+  --dark2:#141720;
+  --dark3:#1C2030;
+  --dark4:#232840;
+  --gray:#8892A4;
+  --gray-l:#BCC5D3;
+  --white:#F4F6FA;
+  --red:#E03030;
+  --green:#22C55E;
+  --border:rgba(255,255,255,.07);
+  --radius:10px;
+  --radius-lg:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--dark);color:var(--white);font-family:'Barlow',sans-serif;font-size:15px;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;border-radius:var(--radius)}
+
+/* ── IMAGE UPLOAD ── */
+.img-upload-wrap{border:2px dashed var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;transition:.2s;background:var(--dark3)}
+.img-upload-wrap:hover{border-color:rgba(245,193,0,.4)}
+.img-upload-wrap input[type=file]{display:none}
+.img-preview{width:100%;height:140px;object-fit:cover;border-radius:var(--radius);margin-bottom:8px}
+.img-preview-placeholder{height:80px;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:8px}
+.img-upload-hint{font-size:12px;color:var(--gray)}
+.img-clear-btn{background:none;border:1px solid var(--border);color:var(--gray);padding:4px 10px;border-radius:4px;font-size:11px;cursor:pointer;margin-top:6px}
+.img-clear-btn:hover{border-color:var(--red);color:var(--red)}
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--dark2)}
+::-webkit-scrollbar-thumb{background:var(--dark4);border-radius:4px}
+
+/* ── VIEWS ── */
+.view{display:none}.view.active{display:block}
+
+/* ══════════════════════════════════════════
+   PUBLIC SITE
+══════════════════════════════════════════ */
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(13,15,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:36px;height:36px;background:var(--yellow);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;letter-spacing:.5px}
+.logo-text span{color:var(--yellow)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--gray-l);transition:.2s}
+.nav-links a:hover{color:var(--yellow)}
+.nav-links .ar{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-nav{padding:8px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;border:none}
+.btn-yellow{background:var(--yellow);color:var(--dark)}
+.btn-yellow:hover{background:var(--yellow-d)}
+.lang-toggle{padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--gray-l);font-size:13px;cursor:pointer;transition:.2s}
+.lang-toggle:hover{border-color:var(--yellow);color:var(--yellow)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 40px 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(245,193,0,.08) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px);background-size:40px 40px}
+.hero-accent{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(245,193,0,.12) 0%,transparent 70%)}
+.hero-content{position:relative;max-width:700px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(245,193,0,.3);border-radius:20px;font-size:12px;font-weight:600;color:var(--yellow);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:800;line-height:.95;margin-bottom:20px;letter-spacing:-1px}
+.hero h1 em{color:var(--yellow);font-style:normal}
+.hero-ar{font-family:'Noto Kufi Arabic',sans-serif;font-size:22px;font-weight:600;color:var(--gray);margin-bottom:24px;direction:rtl}
+.hero p{font-size:17px;color:var(--gray-l);line-height:1.7;max-width:520px;margin-bottom:36px;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-main{padding:14px 30px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+.btn-outline{padding:14px 30px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--white);transition:.2s}
+.btn-outline:hover{border-color:var(--yellow);color:var(--yellow)}
+.hero-stats{display:flex;gap:48px;margin-top:56px;padding-top:40px;border-top:1px solid var(--border)}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--yellow)}
+.stat-lbl{font-size:13px;color:var(--gray);font-weight:400}
+
+/* CATEGORIES */
+.section{padding:80px 40px}
+.section-hdr{margin-bottom:48px}
+.section-tag{font-size:12px;font-weight:700;color:var(--yellow);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.section-title-ar{font-family:'Noto Kufi Arabic',sans-serif;font-size:18px;color:var(--gray);margin-top:6px;direction:rtl}
+.cats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cat-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 18px;cursor:pointer;transition:.25s;text-align:center;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(245,193,0,.08) 0%,transparent 60%);opacity:0;transition:.25s}
+.cat-card:hover{border-color:rgba(245,193,0,.35);transform:translateY(-4px)}
+.cat-card:hover::before{opacity:1}
+.cat-icon{font-size:36px;margin-bottom:14px;display:block}
+.cat-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px}
+.cat-name-ar{font-family:'Noto Kufi Arabic',sans-serif;font-size:12px;color:var(--gray);direction:rtl}
+.cat-count{font-size:12px;color:var(--yellow);margin-top:8px;font-weight:600}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.prod-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:.25s;cursor:pointer}
+.prod-card:hover{border-color:rgba(245,193,0,.3);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.prod-img{width:100%;height:200px;background:var(--dark3);display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden}
+.prod-img img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.prod-img-wrap{position:relative}
+.prod-badge{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:var(--yellow);color:var(--dark)}
+.prod-body{padding:16px}
+.prod-cat{font-size:11px;color:var(--yellow);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.prod-name{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;margin-bottom:4px;line-height:1.2}
+.prod-name-ar{font-family:'Noto Kufi Arabic',sans-serif;font-size:12px;color:var(--gray);direction:rtl;margin-bottom:10px}
+.prod-desc{font-size:13px;color:var(--gray);line-height:1.5;margin-bottom:14px}
+.prod-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:12px}
+.prod-price{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--yellow)}
+.prod-price span{font-size:13px;font-weight:400;color:var(--gray)}
+.btn-contact{padding:7px 16px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(245,193,0,.12);color:var(--yellow);border:1px solid rgba(245,193,0,.25);cursor:pointer;transition:.2s}
+.btn-contact:hover{background:var(--yellow);color:var(--dark)}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filter-btn{padding:8px 18px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--gray-l);cursor:pointer;transition:.2s}
+.filter-btn:hover,.filter-btn.active{background:var(--yellow);color:var(--dark);border-color:var(--yellow)}
+.search-products{flex:1;max-width:320px;padding:9px 16px;border-radius:20px;border:1px solid var(--border);background:var(--dark2);color:var(--white);font-size:13px;outline:none}
+.search-products:focus{border-color:rgba(245,193,0,.4)}
+.search-products::placeholder{color:var(--gray)}
+
+/* CONTACT SECTION */
+.contact-section{background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact-info h2{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:800;line-height:1;margin-bottom:16px}
+.contact-info p{color:var(--gray);font-size:15px;line-height:1.7;margin-bottom:28px}
+.contact-items{display:flex;flex-direction:column;gap:14px}
+.contact-item{display:flex;align-items:center;gap:12px;font-size:14px}
+.contact-item-icon{width:38px;height:38px;background:rgba(245,193,0,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-form{background:var(--dark3);border-radius:var(--radius-lg);padding:28px;border:1px solid var(--border)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:12px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg textarea,.fg select{padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--dark2);color:var(--white);font-size:14px;font-family:'Barlow',sans-serif;outline:none;transition:.2s}
+.fg input:focus,.fg textarea:focus{border-color:rgba(245,193,0,.4)}
+.fg textarea{resize:vertical;min-height:100px}
+
+/* FOOTER */
+footer{padding:40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:13px;color:var(--gray)}
+.footer-ar{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;color:var(--gray);direction:rtl}
+
+/* ══════════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════════ */
+.admin-layout{display:flex;min-height:100vh}
+.admin-sidebar{width:240px;background:var(--dark2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:fixed;top:0;bottom:0;left:0;overflow-y:auto}
+.admin-logo{padding:20px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.admin-logo-badge{background:var(--yellow);color:var(--dark);font-size:10px;font-weight:800;padding:2px 8px;border-radius:4px;letter-spacing:.5px}
+.admin-nav{padding:12px 0}
+.admin-nav-label{font-size:10px;font-weight:700;color:var(--gray);padding:8px 18px 4px;text-transform:uppercase;letter-spacing:1px}
+.admin-nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;font-size:13px;color:var(--gray-l);cursor:pointer;border-left:3px solid transparent;transition:.15s}
+.admin-nav-item:hover{background:rgba(255,255,255,.04);color:var(--white)}
+.admin-nav-item.active{background:rgba(245,193,0,.08);color:var(--yellow);border-left-color:var(--yellow)}
+.admin-main{margin-left:240px;flex:1;background:var(--dark);min-height:100vh}
+.admin-topbar{padding:14px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--dark2);position:sticky;top:0;z-index:10}
+.admin-page-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700}
+.admin-content{padding:28px}
+.admin-page{display:none}.admin-page.active{display:block}
+
+/* ADMIN STATS */
+.admin-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.admin-kpi{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px}
+.admin-kpi-label{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.admin-kpi-val{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800}
+.admin-kpi-val.yellow{color:var(--yellow)}
+.admin-kpi-val.green{color:var(--green)}
+
+/* ADMIN TABLE */
+.admin-table-wrap{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px}
+.admin-table-hdr{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.admin-table-hdr h3{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700}
+.admin-table-actions{display:flex;gap:8px;align-items:center}
+.search-admin{padding:7px 14px;border:1px solid var(--border);border-radius:6px;background:var(--dark3);color:var(--white);font-size:13px;outline:none;width:200px}
+.search-admin:focus{border-color:rgba(245,193,0,.4)}
+table.admin-tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.admin-tbl thead th{background:var(--dark3);padding:10px 16px;text-align:left;font-weight:600;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+table.admin-tbl tbody td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--gray-l)}
+table.admin-tbl tbody tr:last-child td{border-bottom:none}
+table.admin-tbl tbody tr:hover{background:rgba(255,255,255,.02)}
+.tbl-name{color:var(--white)!important;font-weight:500}
+.tbl-price{color:var(--yellow)!important;font-family:'Barlow Condensed',sans-serif;font-size:16px!important;font-weight:700!important}
+.tbl-actions{display:flex;gap:6px}
+.btn-tbl{padding:4px 12px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:.15s}
+.btn-edit{background:rgba(245,193,0,.12);color:var(--yellow)}
+.btn-edit:hover{background:var(--yellow);color:var(--dark)}
+.btn-del{background:rgba(224,48,48,.12);color:var(--red)}
+.btn-del:hover{background:var(--red);color:#fff}
+.btn-toggle{background:rgba(34,197,94,.12);color:var(--green)}
+.btn-toggle:hover{background:var(--green);color:#fff}
+.badge-cat{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(245,193,0,.1);color:var(--yellow);border:1px solid rgba(245,193,0,.2)}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.status-dot.on{background:var(--green)}
+.status-dot.off{background:var(--gray)}
+
+/* ADMIN MODAL */
+.admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(4px)}
+.admin-overlay.open{display:flex}
+.admin-modal{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;width:600px;max-height:90vh;overflow-y:auto}
+.admin-modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.admin-modal-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700}
+.x-btn{background:none;border:none;color:var(--gray);font-size:22px;cursor:pointer;line-height:1}
+.x-btn:hover{color:var(--white)}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.afg{display:flex;flex-direction:column;gap:6px}
+.afg.full{grid-column:1/-1}
+.afg label{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.5px}
+.afg input,.afg textarea,.afg select{padding:9px 13px;border:1px solid var(--border);border-radius:8px;background:var(--dark3);color:var(--white);font-size:13px;font-family:'Barlow',sans-serif;outline:none;transition:.2s}
+.afg input:focus,.afg textarea:focus,.afg select:focus{border-color:rgba(245,193,0,.4)}
+.afg textarea{resize:vertical;min-height:80px}
+.img-preview{width:100%;height:160px;border-radius:8px;background:var(--dark3);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:48px;cursor:pointer;transition:.2s;overflow:hidden;position:relative}
+.img-preview:hover{border-color:rgba(245,193,0,.4)}
+.img-preview img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.btn-save{width:100%;padding:12px;border-radius:8px;background:var(--yellow);color:var(--dark);font-size:14px;font-weight:700;border:none;cursor:pointer;margin-top:16px;font-family:'Barlow',sans-serif;transition:.2s}
+.btn-save:hover{background:var(--yellow-d)}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--dark);position:relative}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(245,193,0,.06) 0%,transparent 70%)}
+.login-box{position:relative;background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;width:380px}
+.login-logo{text-align:center;margin-bottom:28px}
+.login-logo-icon{width:56px;height:56px;background:var(--yellow);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px}
+.login-logo h2{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800}
+.login-logo p{font-size:13px;color:var(--gray);margin-top:4px}
+.login-error{background:rgba(224,48,48,.12);border:1px solid rgba(224,48,48,.3);color:#F87171;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px;display:none}
+.login-error.show{display:block}
+
+/* PRODUCT MODAL (public) */
+.prod-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:500;backdrop-filter:blur(6px)}
+.prod-modal-overlay.open{display:flex}
+.prod-modal{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius-lg);width:700px;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr}
+.prod-modal-img{background:var(--dark3);display:flex;align-items:center;justify-content:center;font-size:100px;border-radius:var(--radius-lg) 0 0 var(--radius-lg);min-height:300px}
+.prod-modal-body{padding:28px}
+.prod-modal-body h2{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.prod-modal-body .ar{font-family:'Noto Kufi Arabic',sans-serif;font-size:14px;color:var(--gray);direction:rtl;margin-bottom:14px}
+.prod-modal-price{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--yellow);margin-bottom:16px}
+.prod-modal-desc{font-size:14px;color:var(--gray-l);line-height:1.7;margin-bottom:20px}
+.close-prod-modal{position:absolute;top:16px;right:16px;background:var(--dark3);border:none;color:var(--white);font-size:20px;cursor:pointer;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* NOTIFICATION */
+.notif{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600;z-index:999;transform:translateY(80px);opacity:0;transition:.3s;pointer-events:none}
+.notif.show{transform:translateY(0);opacity:1}
+.notif-success{background:var(--green);color:#fff}
+.notif-error{background:var(--red);color:#fff}
+
+/* RESPONSIVE tweaks */
+@media(max-width:900px){
+  .cats-grid{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .admin-sidebar{width:200px}
+  .admin-main{margin-left:200px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NOTIFICATION ══════════ -->
+<div class="notif" id="notif"></div>
+
+<!-- ══════════ PRODUCT DETAIL MODAL (public) ══════════ -->
+<div class="prod-modal-overlay" id="prod-modal-overlay" onclick="if(event.target===this)closeProdModal()">
+  <div class="prod-modal" id="prod-modal-inner" style="position:relative">
+    <button class="close-prod-modal" onclick="closeProdModal()">×</button>
+    <div class="prod-modal-img" id="pm-img"></div>
+    <div class="prod-modal-body">
+      <div style="font-size:11px;color:var(--yellow);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px" id="pm-cat"></div>
+      <h2 id="pm-name"></h2>
+      <div class="ar" id="pm-name-ar"></div>
+      <div class="prod-modal-price" id="pm-price"></div>
+      <div class="prod-modal-desc" id="pm-desc"></div>
+      <button class="btn-main btn-yellow" style="width:100%;font-family:'Barlow',sans-serif" onclick="closeProdModal()">Demander un devis / طلب عرض سعر</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LOGIN VIEW ══════════ -->
+<div class="view active" id="view-login">
+  <div class="login-wrap">
+    <div class="login-bg"></div>
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="login-logo-icon">⚡</div>
+        <h2>SM ELEC</h2>
+        <p>Panneau d'administration</p>
+      </div>
+      <div class="login-error" id="login-error">Identifiants incorrects</div>
+      <div class="afg" style="margin-bottom:14px">
+        <label>Nom d'utilisateur</label>
+        <input type="text" id="login-user" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="afg" style="margin-bottom:20px">
+        <label>Mot de passe</label>
+        <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn-save" onclick="doLogin()">Se connecter</button>
+      <div style="text-align:center;margin-top:16px">
+        <a href="#" onclick="showPublic()" style="font-size:13px;color:var(--gray)">← Voir le site public</a>
+      </div>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--gray);text-align:center">
+        Identifiants par défaut: <strong style="color:var(--yellow)">admin / smelec2024</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PUBLIC SITE VIEW ══════════ -->
+<div class="view" id="view-public">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo" onclick="scrollTo(0,0)">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text">SM <span>ELEC</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#produits" class="fr-text">Produits</a>
+      <a href="#produits" class="ar-text" style="font-family:'Noto Kufi Arabic',sans-serif;display:none">المنتجات</a>
+      <a href="#contact" class="fr-text">Contact</a>
+      <a href="#contact" class="ar-text" style="font-family:'Noto Kufi Arabic',sans-serif;display:none">اتصل بنا</a>
+    </div>
+    <div class="nav-right">
+      <button class="lang-toggle" onclick="toggleLang()">🌐 العربية</button>
+      <button class="btn-nav btn-yellow" onclick="showLogin()">Admin ⚙</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-content">
+      <div class="hero-tag">✦ Matériel électrique industriel</div>
+      <h1>SM <em>ELEC</em><br>EXPERTS<br>EN ÉLECTRICITÉ</h1>
+      <div class="hero-ar ar-text" style="display:none">خبراء في المواد الكهربائية الصناعية</div>
+      <p class="fr-text">Votre partenaire de confiance pour tous vos besoins en matériel électrique industriel. Câbles, disjoncteurs, tableaux électriques et plus encore.</p>
+      <p class="ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif;direction:rtl">شريككم الموثوق لجميع احتياجاتكم من المواد الكهربائية الصناعية. كابلات، قواطع، لوحات كهربائية والمزيد.</p>
+      <div class="hero-btns">
+        <button class="btn-main btn-yellow" onclick="document.getElementById('produits').scrollIntoView({behavior:'smooth'})">
+          <span class="fr-text">Voir nos produits →</span>
+          <span class="ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">اكتشف منتجاتنا</span>
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          <span class="fr-text">Demander un devis</span>
+          <span class="ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">طلب عرض سعر</span>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num" id="stat-prods">0</div><div class="stat-lbl fr-text">Produits disponibles</div><div class="stat-lbl ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">منتجات متوفرة</div></div>
+        <div><div class="stat-num" id="stat-cats">5</div><div class="stat-lbl fr-text">Catégories</div><div class="stat-lbl ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">فئات</div></div>
+        <div><div class="stat-num">10+</div><div class="stat-lbl fr-text">Années d'expérience</div><div class="stat-lbl ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">سنوات خبرة</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section" style="padding-top:20px">
+    <div class="section-hdr">
+      <div class="section-tag fr-text">Catégories</div>
+      <div class="section-tag ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">الفئات</div>
+      <div class="section-title fr-text">Nos gammes de produits</div>
+      <div class="section-title ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">مجموعات منتجاتنا</div>
+    </div>
+    <div class="cats-grid" id="cats-grid"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="produits" style="padding-top:0">
+    <div class="section-hdr">
+      <div class="section-tag fr-text">Catalogue</div>
+      <div class="section-tag ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">الكتالوج</div>
+      <div class="section-title fr-text">Tous nos produits</div>
+      <div class="section-title ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">جميع منتجاتنا</div>
+    </div>
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" onclick="filterProds('',this)" data-fr="Tous" data-ar="الكل">Tous</button>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag fr-text">Contact</div>
+        <div class="section-tag ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">اتصل بنا</div>
+        <h2 class="fr-text">Parlons de<br>votre projet</h2>
+        <h2 class="ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif;direction:rtl">تحدث معنا<br>عن مشروعك</h2>
+        <p class="fr-text">Notre équipe est disponible pour répondre à toutes vos questions et établir des devis personnalisés.</p>
+        <p class="ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif;direction:rtl">فريقنا متاح للإجابة على جميع أسئلتكم وإعداد عروض أسعار مخصصة.</p>
+        <div class="contact-items">
+          <div class="contact-item"><div class="contact-item-icon">📞</div><div><div style="font-weight:600" id="contact-tel">+212 6XX XXX XXX</div><div style="color:var(--gray);font-size:13px" class="fr-text">Téléphone</div></div></div>
+          <div class="contact-item"><div class="contact-item-icon">📍</div><div><div style="font-weight:600" id="contact-addr">Casablanca, Maroc</div><div style="color:var(--gray);font-size:13px" class="fr-text">Adresse</div></div></div>
+          <div class="contact-item"><div class="contact-item-icon">⏰</div><div><div style="font-weight:600" class="fr-text">Lun – Sam : 8h00 – 18h00</div><div style="font-weight:600" class="ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">الإثنين – السبت: 8:00 – 18:00</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="fg"><label class="fr-text">Nom complet / الاسم الكامل</label><input type="text" placeholder="Votre nom"></div>
+        <div class="form-row">
+          <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+212..."></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="email@..."></div>
+        </div>
+        <div class="fg"><label class="fr-text">Message / الرسالة</label><textarea placeholder="Décrivez votre besoin..."></textarea></div>
+        <button class="btn-save" onclick="showNotif('Message envoyé avec succès !','success')">
+          <span class="fr-text">Envoyer le message →</span>
+          <span class="ar-text" style="display:none;font-family:'Noto Kufi Arabic',sans-serif">إرسال الرسالة</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-copy">© 2024 SM ELEC — Tous droits réservés</div>
+    <div class="footer-ar" style="font-family:'Noto Kufi Arabic',sans-serif">جميع الحقوق محفوظة — SM ELEC</div>
+  </footer>
+
+</div><!-- /view-public -->
+
+<!-- ══════════ ADMIN VIEW ══════════ -->
+<div class="view" id="view-admin">
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-logo">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:16px">⚡</div>
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px">SM ELEC</div>
+          <div class="admin-logo-badge">ADMIN</div>
+        </div>
+      </div>
+      <div class="admin-nav">
+        <div class="admin-nav-label">Tableau de bord</div>
+        <div class="admin-nav-item active" onclick="adminGoto('dashboard',this)">📊 Vue d'ensemble</div>
+        <div class="admin-nav-label">Catalogue</div>
+        <div class="admin-nav-item" onclick="adminGoto('produits',this)">📦 Produits</div>
+        <div class="admin-nav-item" onclick="adminGoto('categories',this)">🏷 Catégories</div>
+        <div class="admin-nav-label">Site</div>
+        <div class="admin-nav-item" onclick="adminGoto('parametres',this)">⚙️ Paramètres</div>
+        <div class="admin-nav-item" onclick="showPublic()">🌐 Voir le site</div>
+        <div class="admin-nav-item" onclick="doLogout()" style="margin-top:auto;color:var(--red)">🚪 Déconnexion</div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div class="admin-page-title" id="admin-page-title">Vue d'ensemble</div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-tbl btn-edit" onclick="openAddProd()">+ Nouveau produit</button>
+          <button class="btn-tbl btn-toggle" onclick="showPublic()">🌐 Voir site</button>
+        </div>
+      </div>
+      <div class="admin-content">
+
+        <!-- DASHBOARD -->
+        <div class="admin-page active" id="admin-page-dashboard">
+          <div class="admin-kpis">
+            <div class="admin-kpi"><div class="admin-kpi-label">Total produits</div><div class="admin-kpi-val yellow" id="ak-total">0</div></div>
+            <div class="admin-kpi"><div class="admin-kpi-label">Produits actifs</div><div class="admin-kpi-val green" id="ak-actifs">0</div></div>
+            <div class="admin-kpi"><div class="admin-kpi-label">Catégories</div><div class="admin-kpi-val yellow" id="ak-cats">0</div></div>
+            <div class="admin-kpi"><div class="admin-kpi-label">Prix moyen</div><div class="admin-kpi-val" id="ak-prix">—</div></div>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-hdr"><h3>Produits récents</h3></div>
+            <table class="admin-tbl"><thead><tr><th>Produit</th><th>Catégorie</th><th>Prix HT</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="admin-recent-prods"></tbody></table>
+          </div>
+        </div>
+
+        <!-- PRODUITS -->
+        <div class="admin-page" id="admin-page-produits">
+          <div class="admin-table-wrap">
+            <div class="admin-table-hdr">
+              <h3>Gestion des produits</h3>
+              <div class="admin-table-actions">
+                <input class="search-admin" placeholder="Rechercher..." id="search-prods" oninput="renderAdminProds(this.value)">
+                <button class="btn-tbl btn-edit" onclick="openAddProd()">+ Ajouter</button>
+              </div>
+            </div>
+            <table class="admin-tbl"><thead><tr><th>Réf.</th><th>Nom</th><th>Catégorie</th><th>Prix HT</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="admin-tbl-prods"></tbody></table>
+          </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="admin-page" id="admin-page-categories">
+          <div class="admin-table-wrap">
+            <div class="admin-table-hdr">
+              <h3>Catégories</h3>
+              <button class="btn-tbl btn-edit" onclick="openAddCat()">+ Ajouter</button>
+            </div>
+            <table class="admin-tbl"><thead><tr><th>Icône</th><th>Nom FR</th><th>Nom AR</th><th>Produits</th><th>Actions</th></tr></thead>
+            <tbody id="admin-tbl-cats"></tbody></table>
+          </div>
+        </div>
+
+        <!-- PARAMETRES -->
+        <div class="admin-page" id="admin-page-parametres">
+          <div class="admin-table-wrap" style="padding:24px">
+            <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:20px;margin-bottom:20px">Paramètres du site</h3>
+            <div class="admin-form-grid">
+              <div class="afg"><label>Téléphone</label><input type="text" id="set-tel" placeholder="+212 6XX XXX XXX"></div>
+              <div class="afg"><label>Email</label><input type="email" id="set-email" placeholder="contact@smelec.ma"></div>
+              <div class="afg full"><label>Adresse</label><input type="text" id="set-addr" placeholder="Casablanca, Maroc"></div>
+              <div class="afg"><label>Slogan FR</label><input type="text" id="set-slogan-fr" placeholder="Votre partenaire électrique"></div>
+              <div class="afg"><label>Slogan AR</label><input type="text" id="set-slogan-ar" placeholder="شريككم الكهربائي"></div>
+            </div>
+            <button class="btn-save" style="width:auto;padding:10px 28px" onclick="saveSettings()">💾 Enregistrer</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div><!-- /view-admin -->
+
+<!-- ADMIN MODAL (produit) -->
+<div class="admin-overlay" id="admin-overlay" onclick="if(event.target===this)closeAdminModal()">
+  <div class="admin-modal" id="admin-modal-body"></div>
+</div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+var CATS_DEFAULT = [
+  {id:1, icon:'⚡', name:'Disjoncteurs & Protection', nameAr:'القواطع والحماية'},
+  {id:2, icon:'🔌', name:'Câbles & Fils', nameAr:'الكابلات والأسلاك'},
+  {id:3, icon:'🗂', name:'Tableaux électriques', nameAr:'اللوحات الكهربائية'},
+  {id:4, icon:'🔧', name:'Appareillage & Prises', nameAr:'الأجهزة والمقابس'},
+  {id:5, icon:'💡', name:'Éclairage industriel', nameAr:'الإضاءة الصناعية'}
+];
+var PRODS_DEFAULT = [
+  {id:1,ref:'EL001',name:'Disjoncteur unipolaire 16A',nameAr:'قاطع أحادي القطب 16A',cat:'Disjoncteurs & Protection',price:85,desc:'Disjoncteur unipolaire 16A, courbe C, pouvoir de coupure 6kA. Idéal pour la protection des circuits domestiques et industriels.',descAr:'قاطع أحادي القطب 16 أمبير، منحنى C، قدرة قطع 6 كيلو أمبير.',emoji:'⚡',active:true,featured:true},
+  {id:2,ref:'EL002',name:'Câble souple H07V-K 2.5mm²',nameAr:'كابل مرن 2.5 ملم²',cat:'Câbles & Fils',price:6,desc:'Câble souple unipolaire 2.5mm² – prix au mètre linéaire. Isolation PVC, couleur rouge/bleu/vert-jaune disponible.',descAr:'كابل مرن أحادي القطب 2.5 ملم² - السعر لكل متر طولي.',emoji:'🔌',active:true,featured:false},
+  {id:3,ref:'EL003',name:'Tableau électrique 12 postes',nameAr:'لوحة كهربائية 12 مكان',cat:'Tableaux électriques',price:320,desc:'Tableau de répartition encastrable 12 postes avec porte opaque. Livré avec peigne d\'alimentation et bornier de terre.',descAr:'لوحة توزيع مدمجة 12 مكاناً مع باب معتم.',emoji:'🗂',active:true,featured:true},
+  {id:4,ref:'EL004',name:'Prise étanche IP55 2P+T',nameAr:'مقبس محكم IP55',cat:'Appareillage & Prises',price:52,desc:'Prise de courant étanche IP55, 16A/250V, 2P+T. Usage extérieur et zones humides. Boîtier en polycarbonate.',descAr:'مقبس كهربائي محكم IP55، 16 أمبير، للاستخدام الخارجي والمناطق الرطبة.',emoji:'🔧',active:true,featured:false},
+  {id:5,ref:'EL005',name:'Réglette LED 36W 120cm',nameAr:'مصباح LED 36 واط',cat:'Éclairage industriel',price:185,desc:'Réglette LED industrielle 36W, 120cm, 4000K blanc neutre. Flux lumineux 3600lm, durée de vie 50 000h.',descAr:'مصباح LED صناعي 36 واط، 120 سم، 4000 كلفن أبيض محايد.',emoji:'💡',active:true,featured:true},
+  {id:6,ref:'EL006',name:'Interrupteur différentiel 40A 30mA',nameAr:'قاطع تفاضلي 40 أمبير',cat:'Disjoncteurs & Protection',price:145,desc:'Interrupteur différentiel Type AC, 40A/30mA, 2 pôles. Protection contre les contacts indirects et fuites de courant.',descAr:'قاطع تفاضلي نوع AC، 40 أمبير / 30 مللي أمبير، قطبان.',emoji:'⚡',active:true,featured:false}
+];
+
+function loadData(){
+  try{
+    var d=localStorage.getItem('smelec_site');
+    if(d){ var p=JSON.parse(d); return p; }
+  }catch(e){}
+  return {products:JSON.parse(JSON.stringify(PRODS_DEFAULT)),cats:JSON.parse(JSON.stringify(CATS_DEFAULT)),settings:{tel:'+212 6XX XXX XXX',addr:'Casablanca, Maroc',email:'contact@smelec.ma'},seq:{prod:7,cat:6}};
+}
+function saveData(){try{localStorage.setItem('smelec_site',JSON.stringify(DB))}catch(e){}}
+var DB = loadData();
+
+// ─── AUTH ──────────────────────────────────────────────────────────────────
+var CREDS = {user:'admin', pass:'smelec2024'};
+var isLoggedIn = false;
+function doLogin(){
+  var u=document.getElementById('login-user').value.trim();
+  var p=document.getElementById('login-pass').value;
+  if(u===CREDS.user && p===CREDS.pass){
+    isLoggedIn=true;
+    showView('admin');
+    renderAdmin();
+  } else {
+    document.getElementById('login-error').classList.add('show');
+  }
+}
+function doLogout(){isLoggedIn=false;showView('login');document.getElementById('login-pass').value=''}
+function showLogin(){showView('login')}
+function showPublic(){showView('public');renderPublic()}
+
+// ─── VIEWS ─────────────────────────────────────────────────────────────────
+function showView(name){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+  document.getElementById('view-'+name).classList.add('active');
+}
+
+// ─── LANGUAGE ──────────────────────────────────────────────────────────────
+var lang='fr';
+function toggleLang(){
+  lang = lang==='fr'?'ar':'fr';
+  var btn=document.querySelector('.lang-toggle');
+  btn.textContent = lang==='fr'?'🌐 العربية':'🌐 Français';
+  document.querySelectorAll('.fr-text').forEach(function(el){el.style.display=lang==='fr'?'':'none'});
+  document.querySelectorAll('.ar-text').forEach(function(el){el.style.display=lang==='ar'?'':'none'});
+  document.getElementById('filter-bar').querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.textContent = lang==='fr'?btn.dataset.fr:btn.dataset.ar;
+  });
+  renderPublicProds('');
+}
+
+// ─── PUBLIC RENDER ─────────────────────────────────────────────────────────
+var activeFilter='';
+function renderPublic(){
+  applySettings();
+  renderCats();
+  renderFilterBar();
+  renderPublicProds('');
+  var active=DB.products.filter(function(p){return p.active});
+  document.getElementById('stat-prods').textContent=active.length;
+  document.getElementById('stat-cats').textContent=DB.cats.length;
+}
+
+function applySettings(){
+  var s=DB.settings;
+  document.getElementById('contact-tel').textContent=s.tel||'+212 6XX XXX XXX';
+  document.getElementById('contact-addr').textContent=s.addr||'Casablanca, Maroc';
+}
+
+function renderCats(){
+  var grid=document.getElementById('cats-grid');
+  grid.innerHTML=DB.cats.map(function(c){
+    var count=DB.products.filter(function(p){return p.cat===c.name&&p.active}).length;
+    return '<div class="cat-card" onclick="filterProds(\''+c.name+'\',this)" data-fr="'+c.name+'" data-ar="'+(c.nameAr||c.name)+'">'
+      +'<span class="cat-icon">'+c.icon+'</span>'
+      +'<div class="cat-name fr-text">'+c.name+'</div>'
+      +'<div class="cat-name-ar ar-text" style="'+(lang==='ar'?'':'display:none')+'">'+c.nameAr+'</div>'
+      +'<div class="cat-count">'+count+' produit'+(count>1?'s':'')+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+function renderFilterBar(){
+  var bar=document.getElementById('filter-bar');
+  bar.innerHTML='<button class="filter-btn active" onclick="filterProds(\'\',this)" data-fr="Tous" data-ar="الكل">'+(lang==='fr'?'Tous':'الكل')+'</button>';
+  DB.cats.forEach(function(c){
+    var btn=document.createElement('button');
+    btn.className='filter-btn';
+    btn.dataset.fr=c.name;
+    btn.dataset.ar=c.nameAr||c.name;
+    btn.textContent=lang==='fr'?c.name:c.nameAr||c.name;
+    btn.onclick=function(){filterProds(c.name,this)};
+    bar.appendChild(btn);
+  });
+}
+
+function filterProds(cat,el){
+  activeFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+  if(el) el.classList.add('active');
+  renderPublicProds('');
+}
+
+function renderPublicProds(search){
+  var grid=document.getElementById('products-grid');
+  var prods=DB.products.filter(function(p){
+    if(!p.active) return false;
+    if(activeFilter && p.cat!==activeFilter) return false;
+    if(search){var s=search.toLowerCase();return p.name.toLowerCase().includes(s)||p.nameAr.includes(s)}
+    return true;
+  });
+  grid.innerHTML=prods.map(function(p){
+    var displayName=lang==='fr'?p.name:p.nameAr||p.name;
+    var imgHtml=p.image?'<div class="prod-img"><img src="'+p.image+'" alt="'+p.name+'"></div>':'<div class="prod-img">'+p.emoji+'</div>';
+    return '<div class="prod-card" onclick="openProdModal('+p.id+')">'
+      +'<div class="prod-img-wrap">'
+      +imgHtml
+      +(p.featured?'<div class="prod-badge">★ Vedette</div>':'')
+      +'</div>'
+      +'<div class="prod-body">'
+      +'<div class="prod-cat">'+p.cat+'</div>'
+      +'<div class="prod-name">'+p.name+'</div>'
+      +'<div class="prod-name-ar">'+p.nameAr+'</div>'
+      +'<div class="prod-desc">'+p.desc.slice(0,80)+'...</div>'
+      +'<div class="prod-footer">'
+      +'<div class="prod-price">'+p.price.toLocaleString('fr-MA')+'<span> MAD</span></div>'
+      +'<button class="btn-contact">Devis / عرض</button>'
+      +'</div></div></div>';
+  }).join('') || '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--gray)">Aucun produit dans cette catégorie</div>';
+}
+
+function openProdModal(id){
+  var p=DB.products.find(function(x){return x.id===id});
+  if(!p) return;
+  document.getElementById('pm-cat').textContent=p.cat;
+  document.getElementById('pm-name').textContent=p.name;
+  document.getElementById('pm-name-ar').textContent=p.nameAr;
+  document.getElementById('pm-price').textContent=p.price.toLocaleString('fr-MA')+' MAD HT';
+  document.getElementById('pm-desc').textContent=lang==='fr'?p.desc:p.descAr||p.desc;
+  var pmImg=document.getElementById('pm-img');
+  if(p.image){pmImg.innerHTML='<img src="'+p.image+'" alt="'+p.name+'" style="width:100%;height:100%;object-fit:cover;border-radius:0">';pmImg.style.fontSize='0';}
+  else{pmImg.innerHTML='';pmImg.textContent=p.emoji;pmImg.style.fontSize='64px';}
+  document.getElementById('prod-modal-overlay').classList.add('open');
+}
+function closeProdModal(){document.getElementById('prod-modal-overlay').classList.remove('open')}
+
+// ─── ADMIN RENDER ──────────────────────────────────────────────────────────
+var adminPage='dashboard';
+function adminGoto(page,el){
+  document.querySelectorAll('.admin-nav-item').forEach(function(n){n.classList.remove('active')});
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.admin-page').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('admin-page-'+page).classList.add('active');
+  var titles={dashboard:'Vue d\'ensemble',produits:'Gestion des produits',categories:'Catégories',parametres:'Paramètres du site'};
+  document.getElementById('admin-page-title').textContent=titles[page]||page;
+  adminPage=page;
+  renderAdmin();
+}
+
+function renderAdmin(){
+  var active=DB.products.filter(function(p){return p.active});
+  var avgPrice=DB.products.length?Math.round(DB.products.reduce(function(a,p){return a+p.price},0)/DB.products.length):0;
+  document.getElementById('ak-total').textContent=DB.products.length;
+  document.getElementById('ak-actifs').textContent=active.length;
+  document.getElementById('ak-cats').textContent=DB.cats.length;
+  document.getElementById('ak-prix').textContent=avgPrice+' MAD';
+  renderAdminRecentProds();
+  renderAdminProds('');
+  renderAdminCats();
+  loadSettings();
+}
+
+function renderAdminRecentProds(){
+  var recent=DB.products.slice().reverse().slice(0,5);
+  document.getElementById('admin-recent-prods').innerHTML=recent.map(function(p){
+    return '<tr>'
+      +'<td class="tbl-name">'+p.emoji+' '+p.name+'</td>'
+      +'<td><span class="badge-cat">'+p.cat+'</span></td>'
+      +'<td class="tbl-price">'+p.price.toLocaleString('fr-MA')+' MAD</td>'
+      +'<td><span class="status-dot '+(p.active?'on':'off')+'"></span>'+(p.active?'Actif':'Masqué')+'</td>'
+      +'<td><div class="tbl-actions"><button class="btn-tbl btn-edit" onclick="openEditProd('+p.id+')">Modifier</button></div></td>'
+      +'</tr>';
+  }).join('') || '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--gray)">Aucun produit</td></tr>';
+}
+
+function renderAdminProds(filter){
+  var f=(filter||'').toLowerCase();
+  var prods=f?DB.products.filter(function(p){return p.name.toLowerCase().includes(f)||p.ref.toLowerCase().includes(f)||p.cat.toLowerCase().includes(f)}):DB.products;
+  document.getElementById('admin-tbl-prods').innerHTML=prods.map(function(p){
+    return '<tr>'
+      +'<td style="color:var(--gray);font-size:12px">'+p.ref+'</td>'
+      +'<td class="tbl-name">'+(p.image?'<img src="'+p.image+'" style="width:32px;height:32px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:6px">':p.emoji+' ')+p.name+'<br><span style="font-size:11px;color:var(--gray);font-family:\'Noto Kufi Arabic\',sans-serif">'+p.nameAr+'</span></td>'
+      +'<td><span class="badge-cat">'+p.cat+'</span></td>'
+      +'<td class="tbl-price">'+p.price.toLocaleString('fr-MA')+' MAD</td>'
+      +'<td><span class="status-dot '+(p.active?'on':'off')+'"></span>'+(p.active?'Actif':'Masqué')+'</td>'
+      +'<td><div class="tbl-actions">'
+      +'<button class="btn-tbl btn-edit" onclick="openEditProd('+p.id+')">✏</button>'
+      +'<button class="btn-tbl btn-toggle" onclick="toggleProd('+p.id+')">'+(p.active?'Masquer':'Afficher')+'</button>'
+      +'<button class="btn-tbl btn-del" onclick="delProd('+p.id+')">🗑</button>'
+      +'</div></td>'
+      +'</tr>';
+  }).join('') || '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--gray)">Aucun produit</td></tr>';
+}
+
+function renderAdminCats(){
+  document.getElementById('admin-tbl-cats').innerHTML=DB.cats.map(function(c){
+    var count=DB.products.filter(function(p){return p.cat===c.name}).length;
+    return '<tr>'
+      +'<td style="font-size:24px">'+c.icon+'</td>'
+      +'<td class="tbl-name">'+c.name+'</td>'
+      +'<td style="font-family:\'Noto Kufi Arabic\',sans-serif;direction:rtl">'+c.nameAr+'</td>'
+      +'<td><span class="badge-cat">'+count+'</span></td>'
+      +'<td><div class="tbl-actions">'
+      +'<button class="btn-tbl btn-edit" onclick="openEditCat('+c.id+')">✏</button>'
+      +'<button class="btn-tbl btn-del" onclick="delCat('+c.id+')">🗑</button>'
+      +'</div></td>'
+      +'</tr>';
+  }).join('');
+}
+
+// ─── IMAGE HELPERS ─────────────────────────────────────────────────────────
+var _currentProdImage = null; // holds base64 of newly uploaded image
+function previewProdImg(input){
+  if(!input.files||!input.files[0]) return;
+  var file=input.files[0];
+  var reader=new FileReader();
+  reader.onload=function(e){
+    _currentProdImage=e.target.result;
+    var wrap=input.parentNode;
+    // Replace content
+    wrap.innerHTML='<img src="'+_currentProdImage+'" style="width:100%;max-height:160px;object-fit:cover;border-radius:6px;margin-bottom:8px"><div class="img-upload-hint">Cliquer pour changer la photo</div><input type="file" id="pf-img-input" accept="image/*" onchange="previewProdImg(this)">';
+    wrap.onclick=function(){document.getElementById('pf-img-input').click()};
+    document.getElementById('pf-image').value='NEW';
+  };
+  reader.readAsDataURL(file);
+}
+function clearProdImg(e){
+  e.stopPropagation();
+  _currentProdImage=null;
+  document.getElementById('pf-image').value='';
+  var wrap=document.querySelector('.img-upload-wrap');
+  wrap.innerHTML='<div style="font-size:32px;margin-bottom:8px">🖼</div><div class="img-upload-hint">Cliquer ou glisser une photo ici (JPG, PNG, WebP)</div><input type="file" id="pf-img-input" accept="image/*" onchange="previewProdImg(this)">';
+  wrap.onclick=function(){document.getElementById('pf-img-input').click()};
+  e.target.remove();
+}
+
+// ─── PRODUCT MODAL ─────────────────────────────────────────────────────────
+function prodForm(p){
+  var catOpts=DB.cats.map(function(c){return '<option'+(p&&p.cat===c.name?' selected':'')+'>'+c.name+'</option>'}).join('');
+  var imgPreview=p&&p.image?'<img class="img-preview" id="pf-img-preview" src="'+p.image+'" alt="">':'<div class="img-preview-placeholder" id="pf-img-placeholder">'+(p?p.emoji:'⚡')+'</div>';
+  return '<div class="admin-form-grid">'
+    +'<div class="afg"><label>Référence</label><input id="pf-ref" value="'+(p?p.ref:'')+'" placeholder="EL007"></div>'
+    +'<div class="afg"><label>Emoji (fallback si pas d\'image)</label><input id="pf-emoji" value="'+(p?p.emoji:'⚡')+'" placeholder="⚡"></div>'
+    +'<div class="afg full"><label>📸 Photo du produit</label>'
+    +'<div class="img-upload-wrap" onclick="document.getElementById(\'pf-img-input\').click()">'
+    +(p&&p.image?'<img class="img-preview" id="pf-img-preview" src="'+p.image+'" alt="">':'<div style="font-size:32px;margin-bottom:8px">🖼</div>')
+    +'<div class="img-upload-hint">'+(p&&p.image?'Cliquer pour changer la photo':'Cliquer ou glisser une photo ici (JPG, PNG, WebP)')+'</div>'
+    +'<input type="file" id="pf-img-input" accept="image/*" onchange="previewProdImg(this)">'
+    +'</div>'
+    +(p&&p.image?'<button class="img-clear-btn" onclick="clearProdImg(event)">🗑 Supprimer la photo</button>':'<span id="pf-img-clear-wrap"></span>')
+    +'<input type="hidden" id="pf-image" value="'+(p&&p.image?'HAS_IMAGE':'')+'"></div>'
+    +'<div class="afg full"><label>Nom FR</label><input id="pf-name" value="'+(p?p.name:'')+'" placeholder="Nom du produit en français"></div>'
+    +'<div class="afg full"><label>Nom AR (الاسم بالعربية)</label><input id="pf-name-ar" value="'+(p?p.nameAr:'')+'" placeholder="اسم المنتج بالعربية" dir="rtl" style="font-family:\'Noto Kufi Arabic\',sans-serif"></div>'
+    +'<div class="afg"><label>Catégorie</label><select id="pf-cat">'+catOpts+'</select></div>'
+    +'<div class="afg"><label>Prix HT (MAD)</label><input type="number" id="pf-price" value="'+(p?p.price:'')+'" placeholder="0.00" step="0.01" min="0"></div>'
+    +'<div class="afg full"><label>Description FR</label><textarea id="pf-desc" placeholder="Description détaillée...">'+(p?p.desc:'')+'</textarea></div>'
+    +'<div class="afg full"><label>Description AR</label><textarea id="pf-desc-ar" placeholder="الوصف بالعربية..." dir="rtl" style="font-family:\'Noto Kufi Arabic\',sans-serif">'+(p?p.descAr||'':'')+'</textarea></div>'
+    +'<div class="afg"><label>En vedette (homepage)</label><select id="pf-featured"><option value="0"'+(p&&!p.featured?' selected':'')+'>Non</option><option value="1"'+(p&&p.featured?' selected':'')+'>Oui — ★ Vedette</option></select></div>'
+    +'<div class="afg"><label>Statut</label><select id="pf-active"><option value="1"'+(p&&p.active?' selected':'')+'>Actif — visible sur site</option><option value="0"'+(p&&!p.active?' selected':'')+'>Masqué</option></select></div>'
+    +'</div>';
+}
+
+function openAddProd(){
+  _currentProdImage=null;
+  document.getElementById('admin-modal-body').innerHTML=
+    '<div class="admin-modal-hdr"><span class="admin-modal-title">+ Nouveau produit</span><button class="x-btn" onclick="closeAdminModal()">×</button></div>'
+    +prodForm(null)
+    +'<button class="btn-save" onclick="saveProd(null)">💾 Enregistrer le produit</button>';
+  document.getElementById('admin-overlay').classList.add('open');
+}
+
+function openEditProd(id){
+  var p=DB.products.find(function(x){return x.id===id});
+  if(!p) return;
+  _currentProdImage=p.image||null;
+  document.getElementById('admin-modal-body').innerHTML=
+    '<div class="admin-modal-hdr"><span class="admin-modal-title">Modifier — '+p.name+'</span><button class="x-btn" onclick="closeAdminModal()">×</button></div>'
+    +prodForm(p)
+    +'<button class="btn-save" onclick="saveProd('+id+')">💾 Enregistrer les modifications</button>';
+  document.getElementById('admin-overlay').classList.add('open');
+}
+
+function saveProd(id){
+  var ref=document.getElementById('pf-ref').value.trim();
+  var name=document.getElementById('pf-name').value.trim();
+  if(!name) return alert('Le nom est obligatoire');
+  var imgVal=document.getElementById('pf-image').value;
+  var imageData;
+  if(imgVal==='NEW') imageData=_currentProdImage;
+  else if(imgVal==='') imageData=null;
+  else imageData=_currentProdImage; // existing image kept
+  var data={
+    ref:ref||('EL'+String(DB.seq.prod).padStart(3,'0')),
+    emoji:document.getElementById('pf-emoji').value||'⚡',
+    image:imageData||null,
+    name:name,
+    nameAr:document.getElementById('pf-name-ar').value,
+    cat:document.getElementById('pf-cat').value,
+    price:+document.getElementById('pf-price').value||0,
+    desc:document.getElementById('pf-desc').value,
+    descAr:document.getElementById('pf-desc-ar').value,
+    featured:document.getElementById('pf-featured').value==='1',
+    active:document.getElementById('pf-active').value==='1'
+  };
+  if(id){
+    var p=DB.products.find(function(x){return x.id===id});
+    Object.assign(p,data);
+  } else {
+    data.id=DB.seq.prod++;
+    DB.products.push(data);
+  }
+  saveData();closeAdminModal();renderAdmin();
+  showNotif((id?'Produit modifié':'Nouveau produit ajouté')+' avec succès !','success');
+}
+
+function toggleProd(id){
+  var p=DB.products.find(function(x){return x.id===id});
+  if(p){p.active=!p.active;saveData();renderAdminProds(document.getElementById('search-prods').value||'');}
+}
+function delProd(id){
+  if(!confirm('Supprimer ce produit ?')) return;
+  DB.products=DB.products.filter(function(x){return x.id!==id});
+  saveData();renderAdmin();showNotif('Produit supprimé','error');
+}
+
+// ─── CATEGORY MODAL ────────────────────────────────────────────────────────
+function openAddCat(){
+  document.getElementById('admin-modal-body').innerHTML=
+    '<div class="admin-modal-hdr"><span class="admin-modal-title">+ Nouvelle catégorie</span><button class="x-btn" onclick="closeAdminModal()">×</button></div>'
+    +'<div class="admin-form-grid">'
+    +'<div class="afg"><label>Icône (emoji)</label><input id="cf-icon" placeholder="⚡" value="📦"></div>'
+    +'<div class="afg"><label>Nom FR</label><input id="cf-name" placeholder="Nom catégorie"></div>'
+    +'<div class="afg full"><label>Nom AR</label><input id="cf-name-ar" placeholder="اسم الفئة بالعربية" dir="rtl" style="font-family:\'Noto Kufi Arabic\',sans-serif"></div>'
+    +'</div>'
+    +'<button class="btn-save" onclick="saveCat(null)">💾 Ajouter la catégorie</button>';
+  document.getElementById('admin-overlay').classList.add('open');
+}
+function openEditCat(id){
+  var c=DB.cats.find(function(x){return x.id===id});
+  if(!c) return;
+  document.getElementById('admin-modal-body').innerHTML=
+    '<div class="admin-modal-hdr"><span class="admin-modal-title">Modifier catégorie</span><button class="x-btn" onclick="closeAdminModal()">×</button></div>'
+    +'<div class="admin-form-grid">'
+    +'<div class="afg"><label>Icône (emoji)</label><input id="cf-icon" value="'+c.icon+'"></div>'
+    +'<div class="afg"><label>Nom FR</label><input id="cf-name" value="'+c.name+'"></div>'
+    +'<div class="afg full"><label>Nom AR</label><input id="cf-name-ar" value="'+c.nameAr+'" dir="rtl" style="font-family:\'Noto Kufi Arabic\',sans-serif"></div>'
+    +'</div>'
+    +'<button class="btn-save" onclick="saveCat('+id+')">💾 Enregistrer</button>';
+  document.getElementById('admin-overlay').classList.add('open');
+}
+function saveCat(id){
+  var name=document.getElementById('cf-name').value.trim();
+  if(!name) return alert('Nom obligatoire');
+  if(id){
+    var c=DB.cats.find(function(x){return x.id===id});
+    c.icon=document.getElementById('cf-icon').value;c.name=name;c.nameAr=document.getElementById('cf-name-ar').value;
+  } else {
+    DB.cats.push({id:DB.seq.cat++,icon:document.getElementById('cf-icon').value||'📦',name:name,nameAr:document.getElementById('cf-name-ar').value});
+  }
+  saveData();closeAdminModal();renderAdmin();showNotif('Catégorie enregistrée !','success');
+}
+function delCat(id){
+  if(!confirm('Supprimer cette catégorie ?')) return;
+  DB.cats=DB.cats.filter(function(x){return x.id!==id});
+  saveData();renderAdminCats();
+}
+
+function closeAdminModal(){document.getElementById('admin-overlay').classList.remove('open')}
+
+// ─── SETTINGS ──────────────────────────────────────────────────────────────
+function loadSettings(){
+  var s=DB.settings||{};
+  document.getElementById('set-tel').value=s.tel||'';
+  document.getElementById('set-email').value=s.email||'';
+  document.getElementById('set-addr').value=s.addr||'';
+  document.getElementById('set-slogan-fr').value=s.sloganFr||'';
+  document.getElementById('set-slogan-ar').value=s.sloganAr||'';
+}
+function saveSettings(){
+  DB.settings={tel:document.getElementById('set-tel').value,email:document.getElementById('set-email').value,addr:document.getElementById('set-addr').value,sloganFr:document.getElementById('set-slogan-fr').value,sloganAr:document.getElementById('set-slogan-ar').value};
+  saveData();showNotif('Paramètres enregistrés !','success');
+}
+
+// ─── NOTIF ─────────────────────────────────────────────────────────────────
+function showNotif(msg,type){
+  var n=document.getElementById('notif');
+  n.textContent=msg;
+  n.className='notif notif-'+(type||'success')+' show';
+  setTimeout(function(){n.classList.remove('show')},3000);
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+showView('public');
+renderPublic();
+</script>
+</body>
+</html>
